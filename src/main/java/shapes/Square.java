@@ -1,54 +1,43 @@
+
 package shapes;
 
-/**
- * Concrete implementation of a Square shape.
- * Extends {@link Shape}.
- */
 public class Square extends Shape {
 
-    private double size;
+    private double side;
 
-    /**
-     * Gets the size (width/height) of the square.
-     *
-     * @return the size
-     */
-    public double getSize() {
-        return size;
+    public Square(double side) {
+        super(4);
+
+        if (side <= 0) {
+            throw new IllegalArgumentException(
+                    "Side length must be positive"
+            );
+        }
+
+        this.side = side;
     }
 
-    /**
-     * Sets the size of the square.
-     *
-     * @param size size of the square (must be positive)
-     */
-    public void setSize(double size) {
-        if (size <= 0) {
-            throw new IllegalArgumentException("Square size must be greater than zero");
+    public double getSide() {
+        return side;
+    }
+
+    public void setSide(double side) {
+        if (side <= 0) {
+            throw new IllegalArgumentException(
+                    "Side length must be positive"
+            );
         }
-        this.size = size;
+
+        this.side = side;
     }
 
     @Override
     public double getArea() {
-        return size * size;
+        return side * side;
     }
 
     @Override
     public double getPerimeter() {
-        return 4 * size;
-    }
-
-    /**
-     * Constructor for Square.
-     *
-     * @param size length of each side
-     */
-    public Square(double size) {
-        super(4); // A square always has 4 sides
-        if (size <= 0) {
-            throw new IllegalArgumentException("Square size must be greater than zero");
-        }
-        this.size = size;
+        return 4 * side;
     }
 }
